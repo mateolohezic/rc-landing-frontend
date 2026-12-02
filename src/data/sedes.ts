@@ -62,7 +62,7 @@ export const sedes: Sede[] = [
             { time: "18:00", lun: ["Spinning", "Funcional"], mar: ["Funcional"], mie: ["Spinning", "Funcional"], jue: ["Funcional"], vie: ["Spinning", "Funcional"] },
             { time: "19:00", lun: ["Funcional"], mar: ["Spinning"], mie: ["Funcional"], jue: ["Spinning"], vie: ["Funcional"] },
         ],
-        precios: { mensual: 80000, suscripcion: 64000, trimestral: 204000, semestral: 384000 },
+        precios: { mensual: 80000, suscripcion: 64000, trimestral: 216000, semestral: 408000 },
     },
     {
         slug: 'terrazas',
