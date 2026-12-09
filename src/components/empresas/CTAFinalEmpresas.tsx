@@ -4,46 +4,40 @@ import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { FormEmpresas } from './FormEmpresas';
-import ctaImg from '@/assets/home/features/feature_lessons.webp';
+import ctaImg from '@/assets/empresas/cta-running.webp';
 
 export const CTAFinalEmpresas = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="contacto" className="relative w-full py-20 lg:py-28 px-4 overflow-hidden">
-      <div className="absolute inset-0 z-0">
+    <section id="contacto" className="relative w-full bg-neutral-950">
+      <div className="relative w-full">
         <Image
           src={ctaImg}
-          alt=""
-          fill
+          alt="Corredores sonriendo en el Running RC"
           sizes="100vw"
-          className="object-cover object-[center_35%]"
+          className="w-full h-auto"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-red-950/75 to-black/95" />
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-neutral-950 to-transparent"
+        />
       </div>
 
-      <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.4, 0.25] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-500/15 rounded-full blur-3xl pointer-events-none z-0"
-      />
-
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="max-w-3xl mx-auto px-4 pt-12 pb-20 lg:pt-16 lg:pb-28" ref={ref}>
         <motion.div
-          ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-10 lg:mb-14"
+          className="text-center mb-10 lg:mb-12"
         >
-          <h2 className="text-4xl lg:text-7xl font-black tracking-tight uppercase leading-[0.95]">
+          <h2 className="text-4xl lg:text-6xl font-black tracking-tight uppercase leading-[0.95]">
             Armemos el
             <span className="block text-red-500">convenio</span>
           </h2>
           <p className="mt-6 text-lg lg:text-xl text-white/85 max-w-2xl mx-auto">
-            Dejanos tus datos y te contactamos para definir el plan según tu empresa.
+            Dejanos los datos de tu empresa y te escribimos para armar el plan.
           </p>
         </motion.div>
 

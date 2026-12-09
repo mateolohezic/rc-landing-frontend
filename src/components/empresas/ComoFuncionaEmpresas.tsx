@@ -8,18 +8,18 @@ import bgImg from '@/assets/home/features/feature_power.webp';
 const PASOS = [
   {
     n: '01',
-    titulo: 'Definimos el plan',
-    texto: 'Nos contás cuántos empleados sumarías y armamos el plan según tu nómina. Se ajusta a tu empresa, no al revés.',
+    titulo: 'Nos contás de tu empresa',
+    texto: 'Nos decís cuántos miembros del equipo sumarían y qué necesitan. Armamos el plan con esos datos y lo cerramos en una reunión.',
   },
   {
     n: '02',
-    titulo: 'Firmamos el convenio',
-    texto: 'Te mandamos el material listo para tu canal interno: un mail para reenviar y una placa para tu cartelera.',
+    titulo: 'Firmamos y avisás a tu equipo',
+    texto: 'Firmamos el convenio y te damos el material listo: un mail para reenviar y una placa para tu cartelera. Vos le avisás a tu equipo.',
   },
   {
     n: '03',
-    titulo: 'Tu gente se da de alta',
-    texto: 'Cada empleado se anota en la sede que elija, con el código de tu empresa. RC gestiona el resto.',
+    titulo: 'Tu equipo entrena y vos ves el resultado',
+    texto: 'Cada miembro del equipo se anota en la sede que elija, con el código de tu empresa. Nosotros gestionamos el alta y te mandamos el informe de cuántos se sumaron y con qué frecuencia entrenan.',
   },
 ];
 
@@ -50,10 +50,10 @@ export const ComoFuncionaEmpresas = () => {
           className="text-center mb-12 lg:mb-16"
         >
           <p className="text-red-500 uppercase tracking-widest text-sm font-bold mb-4">
-            El proceso
+            Así arrancamos
           </p>
           <h2 className="text-3xl lg:text-5xl font-black tracking-tight uppercase leading-tight">
-            Cómo funciona
+            Tres pasos hasta el primer entrenamiento
           </h2>
         </motion.div>
 

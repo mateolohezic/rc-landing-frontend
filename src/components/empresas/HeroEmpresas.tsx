@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { trackEmpresas } from './EmpresasTracker';
-import heroImg from '@/assets/home/trainer_2.webp';
+import heroImg from '@/assets/empresas/hero-terrazas.webp';
 
 export const HeroEmpresas = () => {
   return (
@@ -12,12 +12,12 @@ export const HeroEmpresas = () => {
       <div className="absolute inset-0 z-0">
         <Image
           src={heroImg}
-          alt="Clase funcional grupal en RC Gym"
+          alt="Fachada de RC Gym Terrazas con socios en la terraza"
           placeholder="blur"
           priority
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[20%_60%] sm:object-[center_60%]"
         />
       </div>
 
@@ -46,8 +46,8 @@ export const HeroEmpresas = () => {
           transition={{ duration: 0.8, delay: 0.05 }}
           className="mt-6 text-4xl sm:text-5xl lg:text-7xl font-black uppercase leading-[0.95] tracking-tight max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
         >
-          Un beneficio real
-          <span className="block text-red-500">para tu equipo</span>
+          Tu equipo entrena.
+          <span className="block text-red-500">Armás tu propio plan.</span>
         </motion.h1>
 
         <motion.p
@@ -56,9 +56,9 @@ export const HeroEmpresas = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-6 lg:mt-8 text-base lg:text-lg text-white/90 max-w-2xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
         >
-          Tus empleados entrenan en cualquiera de las 6 sedes de RC, con descuento. Musculación,
-          funcional, clases grupales y pileta climatizada en Terrazas. Vos elegís el plan según tu
-          empresa.
+          Conseguí hasta 50% de descuento para que tu equipo entrene en la sede de RC que le
+          queda cerca. Son 6 en Tucumán, con musculación, funcional, clases grupales y pileta
+          climatizada en Terrazas. Armamos el convenio a medida de tu empresa.
         </motion.p>
 
         <motion.div
@@ -72,7 +72,7 @@ export const HeroEmpresas = () => {
             onClick={() => trackEmpresas('hero_cta_click')}
             className="px-10 py-4 lg:px-12 lg:py-5 text-base lg:text-lg font-black uppercase tracking-widest bg-gradient-to-r from-red-600 to-red-500 rounded-xl hover:scale-[1.02] transition-transform duration-300 shadow-2xl shadow-red-500/40 inline-block"
           >
-            Quiero el convenio
+            Armar el convenio
           </Link>
         </motion.div>
       </div>

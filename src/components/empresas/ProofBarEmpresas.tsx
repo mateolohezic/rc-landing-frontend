@@ -8,7 +8,7 @@ const items = [
   'Pileta climatizada en Terrazas',
   'Alta con código propio de tu empresa',
   '+30 años de trayectoria',
-  '4.5★ en Google',
+  'Hasta 50% de descuento',
 ];
 
 export const ProofBarEmpresas = () => {

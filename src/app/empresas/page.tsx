@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import {
   HeroEmpresas,
   ProofBarEmpresas,
-  BeneficiosEmpresas,
   BannerEmpresas,
   PlanesEmpresas,
   SedesEmpresas,
@@ -16,12 +15,12 @@ import { FAQ_EMPRESAS } from '@/components/empresas/constants';
 export const metadata: Metadata = {
   title: 'Convenio para Empresas · RC Gym Tucumán',
   description:
-    'Convenio corporativo para que los empleados de tu empresa entrenen con descuento en las 6 sedes de RC Gym en Tucumán.',
+    'Convenio corporativo para que los miembros del equipo de tu empresa entrenen con descuento en las 6 sedes de RC Gym en Tucumán.',
   keywords: [
     'convenio empresas gimnasio tucuman',
     'beneficios corporativos gimnasio tucuman',
     'gimnasio para empresas tucuman',
-    'descuento empleados gimnasio',
+    'descuento equipos de trabajo gimnasio',
     'rc gym empresas',
   ],
   alternates: {
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Convenio para Empresas · RC Gym Tucumán',
     description:
-      'Descuento para que los empleados de tu empresa entrenen en cualquiera de las 6 sedes de RC Gym.',
+      'Descuento para que los miembros del equipo de tu empresa entrenen en cualquiera de las 6 sedes de RC Gym.',
     url: 'https://rcgym.com.ar/empresas',
     type: 'website',
     images: [
@@ -65,15 +64,14 @@ export default function EmpresasPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <h1 className="sr-only">
-        Convenio para empresas — descuento para empleados en las 6 sedes de RC Gym, Tucumán
+        Convenio para empresas — descuento para miembros del equipo en las 6 sedes de RC Gym, Tucumán
       </h1>
       <EmpresasTracker />
       <HeroEmpresas />
       <ProofBarEmpresas />
-      <BeneficiosEmpresas />
-      <BannerEmpresas />
-      <PlanesEmpresas />
       <SedesEmpresas />
+      <PlanesEmpresas />
+      <BannerEmpresas />
       <ComoFuncionaEmpresas />
       <FAQEmpresas />
       <CTAFinalEmpresas />

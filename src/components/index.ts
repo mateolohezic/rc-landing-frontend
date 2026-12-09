@@ -25,6 +25,7 @@ export { SocioPlus } from "./landing/SocioPlus";
 export { SwiperTestimonios } from "./landing/SwiperTestimonios";
 export { Precios } from "./landing/Precios";
 export { FooterCTA } from "./landing/FooterCTA";
+export { EmpresasBanda } from "./landing/EmpresasBanda";
 
 export { SwiperTerrazas } from "./terrazas/SwiperTerrazas";
 export { ClasesTerrazas } from "./terrazas/ClasesTerrazas";

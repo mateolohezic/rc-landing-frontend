@@ -14,6 +14,7 @@ import {
     SwiperBeneficios,
     Precios,
     FooterCTA,
+    EmpresasBanda,
 } from "@/components";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function HomePage() {
             <SwiperDescuentos />
             <SwiperBeneficios />
             <SocioPlus />
+            <EmpresasBanda />
             <FooterCTA />
         </main>
     );

@@ -1,6 +1,5 @@
 export { HeroEmpresas } from './HeroEmpresas';
 export { ProofBarEmpresas } from './ProofBarEmpresas';
-export { BeneficiosEmpresas } from './BeneficiosEmpresas';
 export { BannerEmpresas } from './BannerEmpresas';
 export { PlanesEmpresas } from './PlanesEmpresas';
 export { SedesEmpresas } from './SedesEmpresas';

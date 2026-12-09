@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 
 const stats = [
     { value: 6, suffix: "", label: "Sedes en Tucumán" },
-    { value: 10, suffix: "+", label: "Años de experiencia" },
+    { value: 30, suffix: "+", label: "Años de experiencia" },
     { value: 1000, suffix: "+", label: "Miembros activos" },
     { value: 50, suffix: "+", label: "Clases semanales" },
 ];

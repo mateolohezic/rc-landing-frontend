@@ -27,15 +27,16 @@ export const PlanesEmpresas = () => {
           className="text-center mb-4"
         >
           <p className="text-red-500 uppercase tracking-widest text-sm font-bold mb-4">
-            Los planes
+            El convenio
           </p>
           <h2 className="text-3xl lg:text-6xl font-black tracking-tight uppercase leading-[0.95]">
             Armamos el plan
             <span className="block text-red-500">con vos</span>
           </h2>
           <p className="mt-6 text-base lg:text-lg text-white/70 max-w-2xl mx-auto">
-            Estos son los tres puntos de partida más comunes. El número de empleados y el
-            descuento final se definen en la reunión, según la nómina real de tu empresa.
+            Conseguí hasta 50% de descuento para tu equipo. Estos son tres puntos de partida:
+            cuántos miembros se suman, qué servicios incluye el convenio y el descuento final los
+            definimos juntos en una reunión.
           </p>
         </motion.div>
 
@@ -64,14 +65,8 @@ export const PlanesEmpresas = () => {
               >
                 0{i + 1}
               </span>
-              {p.destacado && (
-                <span className="relative self-start mb-4 text-[11px] font-black uppercase tracking-widest text-red-400 bg-red-500/15 border border-red-500/30 px-3 py-1 rounded-full">
-                  Más elegido
-                </span>
-              )}
               <h3 className="relative text-2xl font-black uppercase tracking-tight">{p.nombre}</h3>
               <p className="relative mt-1 text-sm text-white/60">{p.adherentes}</p>
-              <p className="relative mt-4 text-lg font-bold text-red-400">{p.descuento}</p>
 
               <ul className="relative mt-6 space-y-3 flex-1">
                 {p.incluye.map((item) => (
@@ -87,7 +82,7 @@ export const PlanesEmpresas = () => {
                 onClick={() => trackEmpresas('plan_cta_click', { plan: p.id })}
                 className="relative mt-8 w-full text-center py-3 rounded-xl border border-white/20 hover:border-red-500/60 hover:bg-red-500/10 transition-colors font-bold uppercase tracking-wide text-sm"
               >
-                Consultar este plan
+                Armar este plan
               </Link>
             </motion.div>
           ))}

@@ -18,6 +18,7 @@ const baseLinks: NavLink[] = [
     { title: 'Sedes', href: '/links' },
     { title: 'Planes', href: '/planes' },
     { title: 'Pileta', href: '/pileta' },
+    { title: 'Empresas', href: '/empresas' },
 ];
 
 const halloweenLink: NavLink = { title: 'Halloween', href: '/halloween', highlight: true };

@@ -58,9 +58,9 @@ const escapeHtml = (s: string): string =>
     .replace(/'/g, '&#39;');
 
 const CANTIDAD_LABELS: Record<string, string> = {
-  '15-24': '15 a 24 empleados',
-  '25-49': '25 a 49 empleados',
-  '50+': '50 o más empleados',
+  '15-24': '15 a 24 miembros del equipo',
+  '25-49': '25 a 49 miembros del equipo',
+  '50+': '50 o más miembros del equipo',
 };
 
 // Lazy: una sola instancia del transporter por lambda warm
@@ -116,7 +116,7 @@ const buildEmailHtml = (lead: {
               <span style="color:#ef4444;font-size:16px;font-weight:700;">${escapeHtml(lead.empresa)}</span>
             </td></tr>
             <tr><td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
-              <span style="display:inline-block;width:150px;color:rgba(255,255,255,0.5);font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Empleados</span>
+              <span style="display:inline-block;width:150px;color:rgba(255,255,255,0.5);font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Equipo</span>
               <span style="color:white;font-size:16px;font-weight:700;">${escapeHtml(cantidadLabel)}</span>
             </td></tr>
             <tr><td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
@@ -170,7 +170,7 @@ const buildEmailText = (lead: {
   return `NUEVO LEAD DE CONVENIO EMPRESAS — RC GYM
 
 Empresa:     ${lead.empresa}
-Empleados:   ${cantidadLabel}
+Equipo:       ${cantidadLabel}
 Contacto:    ${lead.nombreContacto}
 Cargo:       ${lead.cargo || '—'}
 Teléfono:    +${lead.telefono}
@@ -216,7 +216,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Nombre de empresa inválido' }, { status: 422 });
   }
   if (!Object.keys(CANTIDAD_LABELS).includes(cantidadEmpleados)) {
-    return NextResponse.json({ error: 'Cantidad de empleados inválida' }, { status: 422 });
+    return NextResponse.json({ error: 'Cantidad de miembros del equipo inválida' }, { status: 422 });
   }
   if (nombreContacto.length < 2 || nombreContacto.length > 100) {
     return NextResponse.json({ error: 'Nombre de contacto inválido' }, { status: 422 });
@@ -235,22 +235,26 @@ export async function POST(req: NextRequest) {
   });
 
   const transporter = getTransporter();
-  if (transporter) {
-    const lead = { empresa, cantidadEmpleados, nombreContacto, cargo, telefono, mail, timestamp };
-    try {
-      await transporter.sendMail({
-        from: process.env.LEAD_EMAIL_FROM || `RC Empresas <${process.env.SMTP_EMAIL}>`,
-        to: process.env.LEAD_EMAIL_TO || 'contacto@rcgym.com.ar',
-        replyTo: mail || process.env.LEAD_EMAIL_REPLY_TO || undefined,
-        subject: `Nuevo lead de convenio — ${empresa}`,
-        text: buildEmailText(lead),
-        html: buildEmailHtml(lead),
-      });
-    } catch (err) {
-      // Log el error pero NO bloqueamos al usuario — el equipo igual ve
-      // el lead si se cae el mail, porque la respuesta de la API es ok.
-      console.error('[empresas-lead] email send failed', err);
-    }
+  if (!transporter) {
+    console.error('[empresas-lead] SMTP sin configurar: lead no enviado', { empresa, telefono });
+    return NextResponse.json({ error: 'Mail no configurado' }, { status: 503 });
+  }
+
+  const lead = { empresa, cantidadEmpleados, nombreContacto, cargo, telefono, mail, timestamp };
+  try {
+    await transporter.sendMail({
+      from: process.env.LEAD_EMAIL_FROM || `RC Empresas <${process.env.SMTP_EMAIL}>`,
+      to: process.env.LEAD_EMAIL_TO || 'contacto@rcgym.com.ar',
+      replyTo: mail || process.env.LEAD_EMAIL_REPLY_TO || undefined,
+      subject: `Nuevo lead de convenio — ${empresa}`,
+      text: buildEmailText(lead),
+      html: buildEmailHtml(lead),
+    });
+  } catch (err) {
+    // Si el mail falla devolvemos error: el formulario le muestra al usuario
+    // el botón de WhatsApp en vez de un "recibimos tus datos" falso.
+    console.error('[empresas-lead] email send failed', err);
+    return NextResponse.json({ error: 'No se pudo enviar' }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });

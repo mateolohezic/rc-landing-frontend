@@ -42,7 +42,7 @@ export const FormEmpresas = () => {
 
   const validate = (): string | null => {
     if (form.empresa.trim().length < 2) return 'Decinos el nombre de tu empresa.';
-    if (!form.cantidadEmpleados) return 'Elegí cuántos empleados sumarían.';
+    if (!form.cantidadEmpleados) return 'Elegí cuántos miembros del equipo sumarían.';
     if (form.nombreContacto.trim().length < 2) return 'Decinos tu nombre.';
     if (onlyDigits(form.telefono).length < 8) return 'Tu teléfono no parece válido.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.mail)) return 'Tu mail no parece válido.';
@@ -91,8 +91,7 @@ export const FormEmpresas = () => {
           Recibimos tus datos
         </h3>
         <p className="mt-3 text-white/70 max-w-md mx-auto">
-          Te contactamos por WhatsApp o mail en menos de 60 minutos hábiles para armar el plan de{' '}
-          {form.empresa}.
+          Te contactamos por WhatsApp o mail para armar el plan de {form.empresa}.
         </p>
         <a
           href={buildWhatsappLinkEmpresas(form.empresa)}
@@ -119,10 +118,10 @@ export const FormEmpresas = () => {
     >
       <div className="text-center mb-6">
         <h3 className="text-3xl lg:text-4xl font-black tracking-tight uppercase leading-tight">
-          Contanos de tu empresa
+          Datos de tu empresa
         </h3>
         <p className="mt-2 text-sm lg:text-base text-white/70">
-          Te respondemos por WhatsApp o mail para armar el plan.
+          Te respondemos por WhatsApp o por mail.
         </p>
       </div>
 
@@ -137,7 +136,7 @@ export const FormEmpresas = () => {
         />
       </Field>
 
-      <Field label="Cantidad de empleados que sumarían">
+      <Field label="Cantidad de miembros del equipo que sumarían">
         <select
           value={form.cantidadEmpleados}
           onChange={(e) => update('cantidadEmpleados', e.target.value)}
@@ -227,7 +226,7 @@ export const FormEmpresas = () => {
         disabled={submitting}
         className="w-full py-4 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:scale-[1.01] hover:shadow-2xl hover:shadow-red-500/30 transition-all duration-300 text-lg font-black uppercase tracking-wider disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {submitting ? 'Enviando…' : 'Quiero el convenio'}
+        {submitting ? 'Enviando…' : 'Armar el convenio'}
       </button>
 
       <p className="text-center text-xs text-white/40 pt-2 border-t border-white/10">

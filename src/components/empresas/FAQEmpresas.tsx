@@ -87,7 +87,7 @@ export const FAQEmpresas = () => {
               Preguntas frecuentes
             </h2>
             <p className="mt-3 text-sm lg:text-base text-white/60">
-              Si tu duda no está acá, te respondemos por WhatsApp.
+              Si tu duda no está acá, escribinos por WhatsApp y te respondemos.
             </p>
           </motion.div>
 

@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: 'https://rcgym.com.ar/empresas',
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: 'https://rcgym.com.ar/pileta',
       lastModified,
       changeFrequency: 'daily',
