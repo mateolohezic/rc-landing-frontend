@@ -77,7 +77,7 @@ export const FAQ_EMPRESAS = [
 ] as const;
 
 export function buildWhatsappLinkEmpresas(empresa?: string) {
-  const base = 'https://api.whatsapp.com/send/?phone=5493815145550&type=phone_number&app_absent=0';
+  const base = 'https://api.whatsapp.com/send/?phone=5493815393545&type=phone_number&app_absent=0';
   const text = empresa
     ? `Hola, te escribo de ${empresa} por el convenio de empresas de RC Gym.`
     : 'Hola, quiero información sobre el convenio de empresas de RC Gym.';
